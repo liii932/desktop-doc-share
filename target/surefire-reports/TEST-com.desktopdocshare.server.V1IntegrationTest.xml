@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.desktopdocshare.server.V1IntegrationTest" time="0.92" tests="6" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="D:\Java_course\课设\desktop-doc-share\target\test-classes;D:\Java_course\课设\desktop-doc-share\target\classes;C:\Users\heshi\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\heshi\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\heshi\.m2\repository\org\xerial\sqlite-jdbc\3.46.1.0\sqlite-jdbc-3.46.1.0.jar;C:\Users\heshi\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\heshi\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\heshi\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\heshi\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\heshi\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\heshi\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\heshi\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="D:\Tool\Java\jdk-25\bin"/>
+    <property name="sun.java.command" value="C:\Users\heshi\AppData\Local\Temp\surefire2827657437433203831\surefirebooter-20260608230630562_3.jar C:\Users\heshi\AppData\Local\Temp\surefire2827657437433203831 2026-06-08T23-06-30_228-jvmRun1 surefire-20260608230630562_1tmp surefire_0-20260608230630562_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="!V2ChatIntegrationTest"/>
+    <property name="surefire.test.class.path" value="D:\Java_course\课设\desktop-doc-share\target\test-classes;D:\Java_course\课设\desktop-doc-share\target\classes;C:\Users\heshi\.m2\repository\com\google\code\gson\gson\2.11.0\gson-2.11.0.jar;C:\Users\heshi\.m2\repository\com\google\errorprone\error_prone_annotations\2.27.0\error_prone_annotations-2.27.0.jar;C:\Users\heshi\.m2\repository\org\xerial\sqlite-jdbc\3.46.1.0\sqlite-jdbc-3.46.1.0.jar;C:\Users\heshi\.m2\repository\org\slf4j\slf4j-api\2.0.16\slf4j-api-2.0.16.jar;C:\Users\heshi\.m2\repository\ch\qos\logback\logback-classic\1.5.12\logback-classic-1.5.12.jar;C:\Users\heshi\.m2\repository\ch\qos\logback\logback-core\1.5.12\logback-core-1.5.12.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\heshi\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\heshi\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\heshi\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\heshi\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\heshi\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\heshi"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="D:\Tool\Java\jdk-25"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\Java_course\课设\desktop-doc-share"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\heshi\AppData\Local\Temp\surefire2827657437433203831\surefirebooter-20260608230630562_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.1+8-LTS-27"/>
+    <property name="user.name" value="heshi"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\heshi\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\heshi\AppData\Local\Temp\"/>
+    <property name="java.version" value="25.0.1"/>
+    <property name="user.dir" value="D:\Java_course\课设\desktop-doc-share"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="D:\Tool\Java\jdk-25\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Users\heshi\bin;D:\Tool\Git\mingw64\bin;D:\Tool\Git\usr\local\bin;D:\Tool\Git\usr\bin;D:\Tool\Git\usr\bin;D:\Tool\Git\mingw64\bin;D:\Tool\Git\usr\bin;C:\Users\heshi\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files\Microsoft\jdk-21.0.7.6-hotspot\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0;C:\Windows\System32\OpenSSH;C:\Program Files\dotnet;%WinGW64%;D:\Tool\Programing\x86_64-14.2.0-release-win32-seh-msvcrt-rt_v12-rev1\mingw64\bin;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit;D:\Tool\Git\cmd;D:\Tool\Nodejs;C:\Users\heshi\AppData\Local\Microsoft\WindowsApps;D:\Tool\Programing\Microsoft VS Code\bin;VC;D:\Tool\Programing\Microsoft VS Code\bin;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\bin\Hostx64\x86;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\msclr\marshal_windows.h;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\include\msclr;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\bin\Hostx64\x64;C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.43.34808\bin\Hostx64\x64;C:\WinDDK\7600.16385.1\bin\x86;D:\Tool\Programing\x86_64-14.2.0-release-win32-seh-ucrt-rt_v12-rev1\mingw64\bin;C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x86;C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64;C:\Users\heshi\.dotnet\tools;D:\Tool\Antigravity\bin;D:\Tool\Java\jdk-21\bin;D:\Tool\Java\jdk-25\bin;C:\Users\heshi\AppData\Roaming\npm;C:\Users\heshi\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\heshi\AppData\Local\Microsoft\WinGet\Links;D:\Tool\MySQL\mysql-8.0.46-winx64\bin;D:\Tool\Git\usr\bin\vendor_perl;D:\Tool\Git\usr\bin\core_perl;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.1+8-LTS-27"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="loginWrongPassword" classname="com.desktopdocshare.server.V1IntegrationTest" time="0.162">
+    <system-out><![CDATA[23:06:32.929 [Thread-1] INFO  c.d.server.core.ServerMain - Starting server on port 18888...
+23:06:32.935 [Thread-1] INFO  c.d.server.core.ServerMain - Creating new database: D:\Java_course\课设\desktop-doc-share\data\desktop_share.db
+23:06:33.040 [Thread-1] INFO  c.d.server.core.ServerMain - Database schema created
+23:06:33.040 [Thread-1] INFO  c.d.server.core.ServerMain - Database initialized
+23:06:33.051 [Thread-1] INFO  c.d.server.core.PacketDispatcher - Registered handler: 4 commands -> AuthHandler
+23:06:33.054 [Thread-1] INFO  c.d.server.core.PacketDispatcher - Registered handler: 7 commands -> FileHandler
+23:06:33.056 [Thread-1] INFO  c.d.server.core.PacketDispatcher - Registered handler: 6 commands -> ShareHandler
+23:06:33.057 [Thread-1] INFO  c.d.server.core.PacketDispatcher - Registered handler: 2 commands -> ChatHandler
+23:06:33.058 [Thread-1] INFO  c.d.server.core.PacketDispatcher - Registered handler: 4 commands -> DesktopHandler
+23:06:33.072 [Thread-1] INFO  c.d.server.core.ServerMain - Server started on port 18888, waiting for connections...
+23:06:33.430 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.434 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5496
+23:06:33.436 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.437 [pool-2-thread-1] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5496
+23:06:33.493 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":1,"token":null,"data":{"username":"pw_user","password":"correct123","nickname":"PW"}}
+23:06:33.495 [pool-2-thread-1] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":1,"token":null,"data":{"username":"pw_user","password":"correct123","nickname":"PW"}}
+23:06:33.499 [pool-2-thread-1] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=1
+23:06:33.575 [pool-2-thread-1] INFO  c.d.server.service.UserServiceImpl - User registered: id=1, username=pw_user
+23:06:33.579 [pool-2-thread-1] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":1,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":1,"username":"pw_user"}}
+23:06:33.580 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":1,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":1,"username":"pw_user"}}
+23:06:33.581 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGIN","seq":3,"token":null,"data":{"username":"pw_user","password":"wrong_pass"}}
+23:06:33.581 [pool-2-thread-1] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGIN","seq":3,"token":null,"data":{"username":"pw_user","password":"wrong_pass"}}
+23:06:33.582 [pool-2-thread-1] INFO  c.d.server.handler.AuthHandler - Handling command: LOGIN, seq=3
+23:06:33.583 [pool-2-thread-1] DEBUG c.d.server.service.UserServiceImpl - Login failed: password mismatch for 'pw_user'
+23:06:33.583 [pool-2-thread-1] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGIN","seq":3,"status":"ERROR","errorCode":2101,"errorMessage":"用户名或密码错误","token":null,"data":null}
+23:06:33.583 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGIN","seq":3,"status":"ERROR","errorCode":2101,"errorMessage":"用户名或密码错误","token":null,"data":null}
+23:06:33.585 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":5,"token":null,"data":{}}
+23:06:33.585 [pool-2-thread-1] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":5,"token":null,"data":{}}
+23:06:33.586 [pool-2-thread-1] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5496
+23:06:33.587 [main] INFO  c.d.client.core.ClientService - Disconnected
+]]></system-out>
+    <system-err><![CDATA[Exception in thread "pool-2-thread-1" java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "key" is null
+]]></system-err>
+  </testcase>
+  <testcase name="accessWithoutLogin" classname="com.desktopdocshare.server.V1IntegrationTest" time="0.009">
+    <system-out><![CDATA[23:06:33.590 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.591 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5511
+23:06:33.592 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.592 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5511
+23:06:33.592 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_LIST","seq":7,"token":"invalid_token_xxx","data":{"user_id":1}}
+23:06:33.593 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_LIST","seq":7,"token":"invalid_token_xxx","data":{"user_id":1}}
+23:06:33.593 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_LIST","seq":7,"status":"ERROR","errorCode":2001,"errorMessage":"未登录或会话已过期","token":"invalid_token_xxx","data":null}
+23:06:33.593 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_LIST","seq":7,"status":"ERROR","errorCode":2001,"errorMessage":"未登录或会话已过期","token":"invalid_token_xxx","data":null}
+23:06:33.595 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":9,"token":"invalid_token_xxx","data":{}}
+23:06:33.596 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":9,"token":"invalid_token_xxx","data":{}}
+23:06:33.596 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGOUT","seq":9,"status":"ERROR","errorCode":2001,"errorMessage":"未登录或会话已过期","token":"invalid_token_xxx","data":null}
+23:06:33.596 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGOUT","seq":9,"status":"ERROR","errorCode":2001,"errorMessage":"未登录或会话已过期","token":"invalid_token_xxx","data":null}
+23:06:33.597 [main] INFO  c.d.client.core.ClientService - Disconnected
+23:06:33.597 [pool-2-thread-2] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5511
+]]></system-out>
+    <system-err><![CDATA[	at java.base/java.util.concurrent.ConcurrentHashMap.get(ConcurrentHashMap.java:948)
+	at java.base/java.util.concurrent.ConcurrentHashMap.containsKey(ConcurrentHashMap.java:976)
+	at com.desktopdocshare.server.core.SessionManager.validate(SessionManager.java:46)
+	at com.desktopdocshare.server.core.ClientHandler.run(ClientHandler.java:54)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+]]></system-err>
+  </testcase>
+  <testcase name="registerDuplicate" classname="com.desktopdocshare.server.V1IntegrationTest" time="0.017">
+    <system-out><![CDATA[23:06:33.599 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.600 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5513
+23:06:33.600 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.600 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5513
+23:06:33.602 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":11,"token":null,"data":{"username":"dup_user","password":"pass123456","nickname":"Dup"}}
+23:06:33.602 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":11,"token":null,"data":{"username":"dup_user","password":"pass123456","nickname":"Dup"}}
+23:06:33.602 [pool-2-thread-2] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=11
+23:06:33.609 [pool-2-thread-2] INFO  c.d.server.service.UserServiceImpl - User registered: id=2, username=dup_user
+23:06:33.610 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":11,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":2,"username":"dup_user"}}
+23:06:33.610 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":11,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":2,"username":"dup_user"}}
+23:06:33.611 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":13,"token":null,"data":{"username":"dup_user","password":"diff_pass","nickname":"Dup2"}}
+23:06:33.611 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":13,"token":null,"data":{"username":"dup_user","password":"diff_pass","nickname":"Dup2"}}
+23:06:33.611 [pool-2-thread-2] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=13
+23:06:33.612 [pool-2-thread-2] WARN  c.d.server.handler.AuthHandler - Invalid argument for REGISTER: 用户名已存在
+23:06:33.612 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":13,"status":"ERROR","errorCode":4001,"errorMessage":"用户名已存在","token":null,"data":null}
+23:06:33.613 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":13,"status":"ERROR","errorCode":4001,"errorMessage":"用户名已存在","token":null,"data":null}
+23:06:33.613 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":15,"token":null,"data":{}}
+23:06:33.614 [pool-2-thread-2] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":15,"token":null,"data":{}}
+23:06:33.614 [pool-2-thread-2] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5513
+23:06:33.614 [main] INFO  c.d.client.core.ClientService - Disconnected
+]]></system-out>
+    <system-err><![CDATA[Exception in thread "pool-2-thread-2" java.lang.NullPointerException: Cannot invoke "Object.hashCode()" because "key" is null
+	at java.base/java.util.concurrent.ConcurrentHashMap.get(ConcurrentHashMap.java:948)
+	at java.base/java.util.concurrent.ConcurrentHashMap.containsKey(ConcurrentHashMap.java:976)
+	at com.desktopdocshare.server.core.SessionManager.validate(SessionManager.java:46)
+	at com.desktopdocshare.server.core.ClientHandler.run(ClientHandler.java:54)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+]]></system-err>
+  </testcase>
+  <testcase name="emptyFile" classname="com.desktopdocshare.server.V1IntegrationTest" time="0.039">
+    <system-out><![CDATA[23:06:33.617 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.619 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.619 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5515
+23:06:33.619 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5515
+23:06:33.619 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":17,"token":null,"data":{"username":"empty_user","password":"test123456","nickname":"empty_user"}}
+23:06:33.621 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":17,"token":null,"data":{"username":"empty_user","password":"test123456","nickname":"empty_user"}}
+23:06:33.621 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=17
+23:06:33.628 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User registered: id=3, username=empty_user
+23:06:33.629 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":17,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":3,"username":"empty_user"}}
+23:06:33.629 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":17,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":3,"username":"empty_user"}}
+23:06:33.630 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGIN","seq":19,"token":null,"data":{"username":"empty_user","password":"test123456"}}
+23:06:33.630 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGIN","seq":19,"token":null,"data":{"username":"empty_user","password":"test123456"}}
+23:06:33.630 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: LOGIN, seq=19
+23:06:33.631 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User logged in: id=3, username=empty_user
+23:06:33.631 [pool-2-thread-3] INFO  c.d.server.core.SessionManager - Session created: userId=3, token=24b24e2e-634e-440d-8bef-a278a245444b
+23:06:33.636 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGIN","seq":19,"status":"OK","errorCode":0,"errorMessage":"","token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"user_id":3,"nickname":"empty_user","username":"empty_user"}}
+23:06:33.637 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGIN","seq":19,"status":"OK","errorCode":0,"errorMessage":"","token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"user_id":3,"nickname":"empty_user","username":"empty_user"}}
+23:06:33.638 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":21,"token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"md5":"d41d8cd98f00b204e9800998ecf8427e","file_type":"txt","user_id":3,"filename":"empty.txt","file_size":0}}
+23:06:33.638 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":21,"token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"md5":"d41d8cd98f00b204e9800998ecf8427e","file_type":"txt","user_id":3,"filename":"empty.txt","file_size":0}}
+23:06:33.639 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_REQ, seq=21
+23:06:33.647 [pool-2-thread-3] INFO  c.d.server.service.FileServiceImpl - Upload prepared: fileId=1, chunks=0, token=0f60361a
+23:06:33.647 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":21,"status":"OK","errorCode":0,"errorMessage":"","token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"chunk_size":65536,"file_id":1,"total_chunks":0}}
+23:06:33.648 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":21,"status":"OK","errorCode":0,"errorMessage":"","token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"chunk_size":65536,"file_id":1,"total_chunks":0}}
+23:06:33.648 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":23,"token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{}}
+23:06:33.648 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":23,"token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{}}
+23:06:33.648 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: LOGOUT, seq=23
+23:06:33.652 [pool-2-thread-3] INFO  c.d.server.core.SessionManager - Session destroyed: userId=3
+23:06:33.653 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGOUT","seq":23,"status":"OK","errorCode":0,"errorMessage":"","token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"message":"已登出"}}
+23:06:33.654 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGOUT","seq":23,"status":"OK","errorCode":0,"errorMessage":"","token":"24b24e2e-634e-440d-8bef-a278a245444b","data":{"message":"已登出"}}
+23:06:33.654 [main] INFO  c.d.client.core.ClientService - Disconnected
+23:06:33.654 [pool-2-thread-3] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5515
+]]></system-out>
+  </testcase>
+  <testcase name="concurrentUpload" classname="com.desktopdocshare.server.V1IntegrationTest" time="0.079">
+    <system-out><![CDATA[23:06:33.656 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.657 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5519
+23:06:33.658 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5519
+23:06:33.658 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.658 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":25,"token":null,"data":{"username":"concurrent_user","password":"test123456","nickname":"concurrent_user"}}
+23:06:33.658 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":25,"token":null,"data":{"username":"concurrent_user","password":"test123456","nickname":"concurrent_user"}}
+23:06:33.658 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=25
+23:06:33.665 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User registered: id=4, username=concurrent_user
+23:06:33.665 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":25,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":4,"username":"concurrent_user"}}
+23:06:33.666 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":25,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":4,"username":"concurrent_user"}}
+23:06:33.666 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGIN","seq":27,"token":null,"data":{"username":"concurrent_user","password":"test123456"}}
+23:06:33.666 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGIN","seq":27,"token":null,"data":{"username":"concurrent_user","password":"test123456"}}
+23:06:33.666 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: LOGIN, seq=27
+23:06:33.667 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User logged in: id=4, username=concurrent_user
+23:06:33.667 [pool-2-thread-3] INFO  c.d.server.core.SessionManager - Session created: userId=4, token=df540871-37c0-411d-a18c-d222562c6e85
+23:06:33.673 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGIN","seq":27,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"user_id":4,"nickname":"concurrent_user","username":"concurrent_user"}}
+23:06:33.673 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGIN","seq":27,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"user_id":4,"nickname":"concurrent_user","username":"concurrent_user"}}
+23:06:33.675 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":29,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"md5":"89d903bc35dede724fd52c51437ff5fd","file_type":"txt","user_id":4,"filename":"file1.txt","file_size":5}}
+23:06:33.675 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":29,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"md5":"89d903bc35dede724fd52c51437ff5fd","file_type":"txt","user_id":4,"filename":"file1.txt","file_size":5}}
+23:06:33.676 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_REQ, seq=29
+23:06:33.684 [pool-2-thread-3] INFO  c.d.server.service.FileServiceImpl - Upload prepared: fileId=2, chunks=1, token=14ca72ab
+23:06:33.685 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":29,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"chunk_size":65536,"file_id":2,"total_chunks":1}}
+23:06:33.686 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":29,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"chunk_size":65536,"file_id":2,"total_chunks":1}}
+23:06:33.686 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":31,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"chunk_data":"ZGF0YTE\u003d","chunk_index":0,"chunk_size":5}}
+23:06:33.687 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":31,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"chunk_data":"ZGF0YTE\u003d","chunk_index":0,"chunk_size":5}}
+23:06:33.687 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_CHUNK, seq=31
+23:06:33.688 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":31,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"received":true}}
+23:06:33.688 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":31,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"received":true}}
+23:06:33.688 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":33,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"md5":"89d903bc35dede724fd52c51437ff5fd"}}
+23:06:33.688 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":33,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"md5":"89d903bc35dede724fd52c51437ff5fd"}}
+23:06:33.688 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_DONE, seq=33
+23:06:33.689 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":33,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"verified":true}}
+23:06:33.689 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":33,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"verified":true}}
+23:06:33.689 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.690 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5523
+23:06:33.690 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.691 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":35,"token":null,"data":{"username":"concurrent_user2","password":"test123456","nickname":"C2"}}
+23:06:33.691 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5523
+23:06:33.691 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":35,"token":null,"data":{"username":"concurrent_user2","password":"test123456","nickname":"C2"}}
+23:06:33.691 [pool-2-thread-4] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=35
+23:06:33.698 [pool-2-thread-4] INFO  c.d.server.service.UserServiceImpl - User registered: id=5, username=concurrent_user2
+23:06:33.698 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":35,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":5,"username":"concurrent_user2"}}
+23:06:33.698 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":35,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":5,"username":"concurrent_user2"}}
+23:06:33.699 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGIN","seq":37,"token":null,"data":{"username":"concurrent_user2","password":"test123456"}}
+23:06:33.699 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGIN","seq":37,"token":null,"data":{"username":"concurrent_user2","password":"test123456"}}
+23:06:33.699 [pool-2-thread-4] INFO  c.d.server.handler.AuthHandler - Handling command: LOGIN, seq=37
+23:06:33.700 [pool-2-thread-4] INFO  c.d.server.service.UserServiceImpl - User logged in: id=5, username=concurrent_user2
+23:06:33.700 [pool-2-thread-4] INFO  c.d.server.core.SessionManager - Session created: userId=5, token=9aa957e0-1566-4319-a3b6-66ac8df77a37
+23:06:33.704 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGIN","seq":37,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"user_id":5,"nickname":"C2","username":"concurrent_user2"}}
+23:06:33.705 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGIN","seq":37,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"user_id":5,"nickname":"C2","username":"concurrent_user2"}}
+23:06:33.705 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":39,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"md5":"c652634e03b12bcddfbe2ac4fe285dd4","file_type":"txt","user_id":5,"filename":"c2_file.txt","file_size":10}}
+23:06:33.705 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":39,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"md5":"c652634e03b12bcddfbe2ac4fe285dd4","file_type":"txt","user_id":5,"filename":"c2_file.txt","file_size":10}}
+23:06:33.705 [pool-2-thread-4] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_REQ, seq=39
+23:06:33.712 [pool-2-thread-4] INFO  c.d.server.service.FileServiceImpl - Upload prepared: fileId=3, chunks=1, token=3e68b091
+23:06:33.712 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":39,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"chunk_size":65536,"file_id":3,"total_chunks":1}}
+23:06:33.713 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":39,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"chunk_size":65536,"file_id":3,"total_chunks":1}}
+23:06:33.713 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":41,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"chunk_data":"ZGF0YTJfYWxzbw\u003d\u003d","chunk_index":0,"chunk_size":10}}
+23:06:33.713 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":41,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"chunk_data":"ZGF0YTJfYWxzbw\u003d\u003d","chunk_index":0,"chunk_size":10}}
+23:06:33.713 [pool-2-thread-4] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_CHUNK, seq=41
+23:06:33.713 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":41,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"received":true}}
+23:06:33.713 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":41,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"received":true}}
+23:06:33.714 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":43,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"md5":"c652634e03b12bcddfbe2ac4fe285dd4"}}
+23:06:33.714 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":43,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"md5":"c652634e03b12bcddfbe2ac4fe285dd4"}}
+23:06:33.715 [pool-2-thread-4] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_DONE, seq=43
+23:06:33.715 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":43,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"verified":true}}
+23:06:33.715 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":43,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"verified":true}}
+23:06:33.715 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_LIST","seq":45,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"user_id":5}}
+23:06:33.715 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_LIST","seq":45,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"user_id":5}}
+23:06:33.716 [pool-2-thread-4] INFO  c.d.server.handler.FileHandler - Handling command: FILE_LIST, seq=45
+23:06:33.718 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_LIST","seq":45,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"files":[{"filename":"c2_file.txt","owner_id":5,"file_type":"txt","created_at":"2026-06-08 23:06:33","id":3,"file_size":10,"md5":"c652634e03b12bcddfbe2ac4fe285dd4"}]}}
+23:06:33.719 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_LIST","seq":45,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"files":[{"filename":"c2_file.txt","owner_id":5,"file_type":"txt","created_at":"2026-06-08 23:06:33","id":3,"file_size":10,"md5":"c652634e03b12bcddfbe2ac4fe285dd4"}]}}
+23:06:33.720 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":47,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{}}
+23:06:33.720 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":47,"token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{}}
+23:06:33.720 [pool-2-thread-4] INFO  c.d.server.handler.AuthHandler - Handling command: LOGOUT, seq=47
+23:06:33.724 [pool-2-thread-4] INFO  c.d.server.core.SessionManager - Session destroyed: userId=5
+23:06:33.725 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGOUT","seq":47,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"message":"已登出"}}
+23:06:33.726 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGOUT","seq":47,"status":"OK","errorCode":0,"errorMessage":"","token":"9aa957e0-1566-4319-a3b6-66ac8df77a37","data":{"message":"已登出"}}
+23:06:33.727 [main] INFO  c.d.client.core.ClientService - Disconnected
+23:06:33.727 [pool-2-thread-4] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5523
+23:06:33.727 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":49,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{}}
+23:06:33.728 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":49,"token":"df540871-37c0-411d-a18c-d222562c6e85","data":{}}
+23:06:33.728 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: LOGOUT, seq=49
+23:06:33.733 [pool-2-thread-3] INFO  c.d.server.core.SessionManager - Session destroyed: userId=4
+23:06:33.733 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGOUT","seq":49,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"message":"已登出"}}
+23:06:33.734 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGOUT","seq":49,"status":"OK","errorCode":0,"errorMessage":"","token":"df540871-37c0-411d-a18c-d222562c6e85","data":{"message":"已登出"}}
+23:06:33.734 [main] INFO  c.d.client.core.ClientService - Disconnected
+23:06:33.735 [pool-2-thread-3] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5519
+]]></system-out>
+  </testcase>
+  <testcase name="fullFlow" classname="com.desktopdocshare.server.V1IntegrationTest" time="0.096">
+    <system-out><![CDATA[23:06:33.738 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.738 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5529
+23:06:33.739 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.739 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5529
+23:06:33.739 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":51,"token":null,"data":{"username":"user_a","password":"test123456","nickname":"UserA"}}
+23:06:33.739 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":51,"token":null,"data":{"username":"user_a","password":"test123456","nickname":"UserA"}}
+23:06:33.740 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=51
+23:06:33.746 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User registered: id=6, username=user_a
+23:06:33.747 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":51,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":6,"username":"user_a"}}
+23:06:33.747 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":51,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":6,"username":"user_a"}}
+23:06:33.748 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"REGISTER","seq":53,"token":null,"data":{"username":"user_b","password":"test123456","nickname":"UserB"}}
+23:06:33.748 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"REGISTER","seq":53,"token":null,"data":{"username":"user_b","password":"test123456","nickname":"UserB"}}
+23:06:33.748 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: REGISTER, seq=53
+23:06:33.754 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User registered: id=7, username=user_b
+23:06:33.754 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"REGISTER","seq":53,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":7,"username":"user_b"}}
+23:06:33.755 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"REGISTER","seq":53,"status":"OK","errorCode":0,"errorMessage":"","token":null,"data":{"user_id":7,"username":"user_b"}}
+23:06:33.755 [main] INFO  c.d.client.core.ClientService - Connecting to 127.0.0.1:18888...
+23:06:33.756 [Thread-1] INFO  c.d.server.core.ServerMain - New connection: /127.0.0.1:5531
+23:06:33.756 [main] INFO  c.d.client.core.ClientService - Connected to server
+23:06:33.756 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - ClientHandler started for /127.0.0.1:5531
+23:06:33.756 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGIN","seq":55,"token":null,"data":{"username":"user_b","password":"test123456"}}
+23:06:33.757 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGIN","seq":55,"token":null,"data":{"username":"user_b","password":"test123456"}}
+23:06:33.757 [pool-2-thread-4] INFO  c.d.server.handler.AuthHandler - Handling command: LOGIN, seq=55
+23:06:33.757 [pool-2-thread-4] INFO  c.d.server.service.UserServiceImpl - User logged in: id=7, username=user_b
+23:06:33.758 [pool-2-thread-4] INFO  c.d.server.core.SessionManager - Session created: userId=7, token=06df01b0-81de-41ae-af52-28e6291b9fb4
+23:06:33.763 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGIN","seq":55,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"user_id":7,"nickname":"UserB","username":"user_b"}}
+23:06:33.764 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGIN","seq":55,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"user_id":7,"nickname":"UserB","username":"user_b"}}
+23:06:33.764 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGIN","seq":57,"token":null,"data":{"username":"user_a","password":"test123456"}}
+23:06:33.765 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGIN","seq":57,"token":null,"data":{"username":"user_a","password":"test123456"}}
+23:06:33.765 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: LOGIN, seq=57
+23:06:33.765 [pool-2-thread-3] INFO  c.d.server.service.UserServiceImpl - User logged in: id=6, username=user_a
+23:06:33.766 [pool-2-thread-3] INFO  c.d.server.core.SessionManager - Session created: userId=6, token=21ebbf0e-61a7-4bb2-8e68-f708f83d196c
+23:06:33.771 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGIN","seq":57,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6,"nickname":"UserA","username":"user_a"}}
+23:06:33.772 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGIN","seq":57,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6,"nickname":"UserA","username":"user_a"}}
+23:06:33.772 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_LIST","seq":59,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6}}
+23:06:33.772 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_LIST","seq":59,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6}}
+23:06:33.773 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_LIST, seq=59
+23:06:33.773 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_LIST","seq":59,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"files":[]}}
+23:06:33.774 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_LIST","seq":59,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"files":[]}}
+23:06:33.774 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":61,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"md5":"7a5911106cbccbab32f1fcb1bdca84bb","file_type":"txt","user_id":6,"filename":"test.txt","file_size":26}}
+23:06:33.775 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":61,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"md5":"7a5911106cbccbab32f1fcb1bdca84bb","file_type":"txt","user_id":6,"filename":"test.txt","file_size":26}}
+23:06:33.775 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_REQ, seq=61
+23:06:33.781 [pool-2-thread-3] INFO  c.d.server.service.FileServiceImpl - Upload prepared: fileId=4, chunks=1, token=ed2103d6
+23:06:33.781 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":61,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"chunk_size":65536,"file_id":4,"total_chunks":1}}
+23:06:33.781 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_REQ","seq":61,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"chunk_size":65536,"file_id":4,"total_chunks":1}}
+23:06:33.782 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":63,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"chunk_data":"dGVzdCBjb250ZW50IDE3ODA5MzExOTM3NzQ\u003d","chunk_index":0,"chunk_size":26}}
+23:06:33.782 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":63,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"chunk_data":"dGVzdCBjb250ZW50IDE3ODA5MzExOTM3NzQ\u003d","chunk_index":0,"chunk_size":26}}
+23:06:33.782 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_CHUNK, seq=63
+23:06:33.782 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":63,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"received":true}}
+23:06:33.783 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_CHUNK","seq":63,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"received":true}}
+23:06:33.783 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":65,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"md5":"7a5911106cbccbab32f1fcb1bdca84bb"}}
+23:06:33.783 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":65,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"md5":"7a5911106cbccbab32f1fcb1bdca84bb"}}
+23:06:33.783 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_UPLOAD_DONE, seq=65
+23:06:33.783 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":65,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"verified":true}}
+23:06:33.784 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_UPLOAD_DONE","seq":65,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"verified":true}}
+23:06:33.784 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_LIST","seq":67,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6}}
+23:06:33.784 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_LIST","seq":67,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6}}
+23:06:33.784 [pool-2-thread-3] INFO  c.d.server.handler.FileHandler - Handling command: FILE_LIST, seq=67
+23:06:33.785 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_LIST","seq":67,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"files":[{"filename":"test.txt","owner_id":6,"file_type":"txt","created_at":"2026-06-08 23:06:33","id":4,"file_size":26,"md5":"7a5911106cbccbab32f1fcb1bdca84bb"}]}}
+23:06:33.785 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_LIST","seq":67,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"files":[{"filename":"test.txt","owner_id":6,"file_type":"txt","created_at":"2026-06-08 23:06:33","id":4,"file_size":26,"md5":"7a5911106cbccbab32f1fcb1bdca84bb"}]}}
+23:06:33.787 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FRIEND_ADD","seq":69,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"friend_id":7,"security_level":1,"user_id":6}}
+23:06:33.787 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FRIEND_ADD","seq":69,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"friend_id":7,"security_level":1,"user_id":6}}
+23:06:33.787 [pool-2-thread-3] INFO  c.d.server.handler.ShareHandler - Handling command: FRIEND_ADD, seq=69
+23:06:33.800 [pool-2-thread-3] INFO  c.d.server.service.FriendServiceImpl - Friend added: 6 <-> 7, level=1
+23:06:33.801 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FRIEND_ADD","seq":69,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"added":true}}
+23:06:33.801 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FRIEND_ADD","seq":69,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"added":true}}
+23:06:33.802 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"SHARE_CREATE","seq":71,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"from_uid":6,"to_uid":7,"file_id":4,"permission":1}}
+23:06:33.802 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"SHARE_CREATE","seq":71,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"from_uid":6,"to_uid":7,"file_id":4,"permission":1}}
+23:06:33.803 [pool-2-thread-3] INFO  c.d.server.handler.ShareHandler - Handling command: SHARE_CREATE, seq=71
+23:06:33.811 [pool-2-thread-3] INFO  c.d.server.service.ShareServiceImpl - Share created: fileId=4, from=6, to=7, permission=1
+23:06:33.811 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"SHARE_CREATE","seq":71,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"share_id":1,"file_id":4,"permission":1}}
+23:06:33.811 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"SHARE_CREATE","seq":71,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"share_id":1,"file_id":4,"permission":1}}
+23:06:33.812 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"SHARE_LIST","seq":73,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6}}
+23:06:33.812 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"SHARE_LIST","seq":73,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"user_id":6}}
+23:06:33.812 [pool-2-thread-3] INFO  c.d.server.handler.ShareHandler - Handling command: SHARE_LIST, seq=73
+23:06:33.814 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"SHARE_LIST","seq":73,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"my_shares":[{"filename":"test.txt","from_username":"","file_id":4,"to_uid":7,"created_at":"2026-06-08 23:06:33","permission":1,"id":1,"to_username":"user_b","from_uid":6}],"shared_to_me":[]}}
+23:06:33.814 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"SHARE_LIST","seq":73,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"my_shares":[{"filename":"test.txt","from_username":"","file_id":4,"to_uid":7,"created_at":"2026-06-08 23:06:33","permission":1,"id":1,"to_username":"user_b","from_uid":6}],"shared_to_me":[]}}
+23:06:33.815 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_DOWNLOAD_REQ","seq":75,"token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"file_id":4}}
+23:06:33.815 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_DOWNLOAD_REQ","seq":75,"token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"file_id":4}}
+23:06:33.815 [pool-2-thread-4] INFO  c.d.server.handler.FileHandler - Handling command: FILE_DOWNLOAD_REQ, seq=75
+23:06:33.815 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_DOWNLOAD_REQ","seq":75,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"file_path":"data/files\\6\\1780931193775_test.txt","chunk_size":65536,"filename":"test.txt","file_id":4,"total_chunks":1,"file_size":26}}
+23:06:33.815 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_DOWNLOAD_REQ","seq":75,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"file_path":"data/files\\6\\1780931193775_test.txt","chunk_size":65536,"filename":"test.txt","file_id":4,"total_chunks":1,"file_size":26}}
+23:06:33.816 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"FILE_DOWNLOAD_CHUNK","seq":77,"token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"chunk_index":0,"file_id":4}}
+23:06:33.816 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"FILE_DOWNLOAD_CHUNK","seq":77,"token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"chunk_index":0,"file_id":4}}
+23:06:33.816 [pool-2-thread-4] INFO  c.d.server.handler.FileHandler - Handling command: FILE_DOWNLOAD_CHUNK, seq=77
+23:06:33.816 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"FILE_DOWNLOAD_CHUNK","seq":77,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"chunk_index":0,"chunk_data":""}}
+23:06:33.816 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"FILE_DOWNLOAD_CHUNK","seq":77,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"chunk_index":0,"chunk_data":""}}
+23:06:33.816 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":79,"token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{}}
+23:06:33.817 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":79,"token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{}}
+23:06:33.817 [pool-2-thread-4] INFO  c.d.server.handler.AuthHandler - Handling command: LOGOUT, seq=79
+23:06:33.822 [pool-2-thread-4] INFO  c.d.server.core.SessionManager - Session destroyed: userId=7
+23:06:33.823 [pool-2-thread-4] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGOUT","seq":79,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"message":"已登出"}}
+23:06:33.823 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGOUT","seq":79,"status":"OK","errorCode":0,"errorMessage":"","token":"06df01b0-81de-41ae-af52-28e6291b9fb4","data":{"message":"已登出"}}
+23:06:33.824 [main] INFO  c.d.client.core.ClientService - Disconnected
+23:06:33.824 [pool-2-thread-4] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5531
+23:06:33.824 [main] DEBUG c.d.client.core.ClientService - Send: {"version":"1.0","command":"LOGOUT","seq":81,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{}}
+23:06:33.824 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Received: {"version":"1.0","command":"LOGOUT","seq":81,"token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{}}
+23:06:33.824 [pool-2-thread-3] INFO  c.d.server.handler.AuthHandler - Handling command: LOGOUT, seq=81
+23:06:33.830 [pool-2-thread-3] INFO  c.d.server.core.SessionManager - Session destroyed: userId=6
+23:06:33.830 [pool-2-thread-3] DEBUG c.d.server.core.ClientHandler - Sending: {"version":"1.0","command":"LOGOUT","seq":81,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"message":"已登出"}}
+23:06:33.831 [main] DEBUG c.d.client.core.ClientService - Recv: {"version":"1.0","command":"LOGOUT","seq":81,"status":"OK","errorCode":0,"errorMessage":"","token":"21ebbf0e-61a7-4bb2-8e68-f708f83d196c","data":{"message":"已登出"}}
+23:06:33.831 [main] INFO  c.d.client.core.ClientService - Disconnected
+23:06:33.832 [pool-2-thread-3] INFO  c.d.server.core.ClientHandler - Client disconnected: /127.0.0.1:5529
+]]></system-out>
+  </testcase>
+</testsuite>

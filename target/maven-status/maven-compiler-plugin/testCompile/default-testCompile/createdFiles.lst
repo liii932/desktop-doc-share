@@ -1,0 +1,8 @@
+com\desktopdocshare\TestSchemaRunner.class
+com\desktopdocshare\server\service\UserServiceTest.class
+com\desktopdocshare\server\V1IntegrationTest.class
+com\desktopdocshare\server\dao\FileDaoTest.class
+com\desktopdocshare\server\service\FileServiceTest.class
+com\desktopdocshare\server\dao\UserDaoTest.class
+com\desktopdocshare\common\protocol\PacketCodecTest.class
+com\desktopdocshare\server\V2ChatIntegrationTest.class

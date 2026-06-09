@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.desktopdocshare.server.V1IntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.920 s -- in com.desktopdocshare.server.V1IntegrationTest

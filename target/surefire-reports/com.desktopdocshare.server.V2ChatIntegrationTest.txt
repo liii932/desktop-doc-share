@@ -1,0 +1,14 @@
+-------------------------------------------------------------------------------
+Test set: com.desktopdocshare.server.V2ChatIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.720 s <<< FAILURE! -- in com.desktopdocshare.server.V2ChatIntegrationTest
+com.desktopdocshare.server.V2ChatIntegrationTest.chatOnlineRealTime -- Time elapsed: 0.112 s <<< ERROR!
+com.desktopdocshare.common.protocol.ProtocolException: Invalid frame length: 2065856101
+	at com.desktopdocshare.common.protocol.PacketCodec.decode(PacketCodec.java:57)
+	at com.desktopdocshare.common.protocol.PacketCodec.decodeAsString(PacketCodec.java:75)
+	at com.desktopdocshare.client.core.ClientService.sendRequest(ClientService.java:92)
+	at com.desktopdocshare.server.V2ChatIntegrationTest.chatOnlineRealTime(V2ChatIntegrationTest.java:73)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
