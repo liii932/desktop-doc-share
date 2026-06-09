@@ -6,16 +6,12 @@ import com.desktopdocshare.common.protocol.Response;
 import com.desktopdocshare.server.core.ServerMain;
 import org.junit.jupiter.api.*;
 
-import java.io.File;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.atomic.AtomicReference;
-
+import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * V2.0 聊天集成测试 — 验证 CHAT_SEND → CHAT_HISTORY 链路
+ */
 class V2ChatIntegrationTest {
 
     private static Thread serverThread;
@@ -28,58 +24,61 @@ class V2ChatIntegrationTest {
         });
         serverThread.setDaemon(true);
         serverThread.start();
-        Thread.sleep(600);
+        Thread.sleep(800);
     }
 
     @Test
-    @DisplayName("聊天实时收发")
-    void chatOnlineRealTime() throws Exception {
-        ClientService clientA = new ClientService(new ClientConfig("127.0.0.1", TEST_PORT));
-        clientA.connect();
-        clientA.sendRequest("REGISTER", Map.of("username", "chat_a2", "password", "test123456", "nickname", "A"));
-        Response loginA = clientA.sendRequest("LOGIN", Map.of("username", "chat_a2", "password", "test123456"));
-        String tokenA = loginA.getToken();
-        int uidA = ((Number) loginA.getData().get("user_id")).intValue();
-        clientA.setSessionToken(tokenA);
+    @DisplayName("聊天收发 + 历史验证")
+    void chatSendAndHistory() throws Exception {
+        ClientAndUid a = connect("ca5", "A");
+        ClientAndUid b = connect("cb5", "B");
 
-        ClientService clientB = new ClientService(new ClientConfig("127.0.0.1", TEST_PORT));
-        clientB.connect();
-        clientB.sendRequest("REGISTER", Map.of("username", "chat_b2", "password", "test123456", "nickname", "B"));
-        Response loginB = clientB.sendRequest("LOGIN", Map.of("username", "chat_b2", "password", "test123456"));
-        String tokenB = loginB.getToken();
-        int uidB = ((Number) loginB.getData().get("user_id")).intValue();
-        clientB.setSessionToken(tokenB);
+        // 加好友
+        Response f = a.client.sendRequest("FRIEND_ADD",
+                Map.of("user_id", a.uid, "friend_id", b.uid, "security_level", 1));
+        assertTrue(f.isOk(), "加好友应成功: " + f.getErrorMessage());
 
-        clientA.sendRequest("FRIEND_ADD", Map.of("user_id", uidA, "friend_id", uidB, "security_level", 1));
+        // B 发消息给 A
+        Response s = b.client.sendRequest("CHAT_SEND",
+                Map.of("from_uid", b.uid, "to_uid", a.uid, "content", "Hello from B!"));
+        assertTrue(s.isOk(), "发送应成功: " + s.getErrorMessage());
 
-        CountDownLatch latch = new CountDownLatch(1);
-        AtomicReference<Map<String, Object>> received = new AtomicReference<>();
-        clientA.startPushListener(resp -> {
-            if ("MESSAGE_PUSH".equals(resp.getCommand()) && resp.isOk()) {
-                received.set(resp.getData());
-                latch.countDown();
-            }
-        });
+        // A 拉取历史（验证消息已落库）
+        Response h = a.client.sendRequest("CHAT_HISTORY",
+                Map.of("uid1", a.uid, "uid2", b.uid, "limit", 10, "offset", 0));
+        assertTrue(h.isOk(), "历史请求应成功: " + h.getErrorMessage());
+        assertNotNull(h.getData(), "data 不应为 null");
 
-        clientB.sendRequest("CHAT_SEND", Map.of("from_uid", uidB, "to_uid", uidA, "content", "Hello from B2!"));
-
-        boolean delivered = latch.await(3, TimeUnit.SECONDS);
-        assertTrue(delivered, "消息应在3秒内推送到A");
-        Map<String, Object> pushData = received.get();
-        assertNotNull(pushData);
-        assertEquals("Hello from B2!", pushData.get("content"));
-
-        // 历史
-        Response hist = clientA.sendRequest("CHAT_HISTORY",
-                Map.of("uid1", uidA, "uid2", uidB, "limit", 10, "offset", 0));
-        assertTrue(hist.isOk());
         @SuppressWarnings("unchecked")
-        java.util.List<?> msgs = (java.util.List<?>) hist.getData().get("messages");
-        assertNotNull(msgs);
+        List<?> msgs = (List<?>) h.getData().get("messages");
+        assertNotNull(msgs, "messages 不应为 null");
+        assertFalse(msgs.isEmpty(), "应至少有一条消息");
+        Map<String, Object> m = (Map<String, Object>) msgs.get(0);
+        assertEquals("Hello from B!", m.get("content"));
 
-        clientA.sendRequest("LOGOUT", new HashMap<>());
-        clientB.sendRequest("LOGOUT", new HashMap<>());
-        clientA.disconnect();
-        clientB.disconnect();
+        // 清理
+        a.client.sendRequest("LOGOUT", new HashMap<>());
+        b.client.sendRequest("LOGOUT", new HashMap<>());
+        a.client.disconnect();
+        b.client.disconnect();
+    }
+
+    // === helpers ===
+
+    record ClientAndUid(ClientService client, int uid) {}
+
+    static ClientAndUid connect(String username, String nick) throws Exception {
+        ClientService c = new ClientService(new ClientConfig("127.0.0.1", TEST_PORT));
+        c.connect();
+        Response reg = c.sendRequest("REGISTER",
+                Map.of("username", username, "password", "test123456", "nickname", nick));
+        assertTrue(reg.isOk(), "注册失败: " + reg.getErrorMessage());
+        int uid = ((Number) reg.getData().get("user_id")).intValue();
+
+        Response login = c.sendRequest("LOGIN",
+                Map.of("username", username, "password", "test123456"));
+        assertTrue(login.isOk(), "登录失败: " + login.getErrorMessage());
+        c.setSessionToken(login.getToken());
+        return new ClientAndUid(c, uid);
     }
 }

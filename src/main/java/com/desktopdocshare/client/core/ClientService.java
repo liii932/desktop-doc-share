@@ -88,14 +88,29 @@ public class ClientService {
             this.out.flush();
         }
 
-        // 读取响应
-        String respJson = PacketCodec.decodeAsString(this.in);
-        if (respJson == null) {
-            this.connected = false;
-            throw new IOException("Connection closed by server");
+        // 循环读取，跳过服务端推送帧，直到收到请求的响应
+        int expectedSeq = request.getSeq();
+        while (true) {
+            String respJson = PacketCodec.decodeAsString(this.in);
+            if (respJson == null) {
+                this.connected = false;
+                throw new IOException("Connection closed by server");
+            }
+            log.debug("Recv: {}", respJson);
+            Response resp = JsonUtil.fromJson(respJson, Response.class);
+            if (resp == null) continue;
+
+            // 推送帧 → 交给 listener，继续等待
+            if (resp.getCommand() != null && Command.valueOf(resp.getCommand()).isServerPush()) {
+                if (this.pushListener != null) {
+                    this.pushListener.accept(resp);
+                }
+                continue;
+            }
+
+            // 响应帧 → 返回
+            return resp;
         }
-        log.debug("Recv: {}", respJson);
-        return JsonUtil.fromJson(respJson, Response.class);
     }
 
     // ==================== 心跳 ====================

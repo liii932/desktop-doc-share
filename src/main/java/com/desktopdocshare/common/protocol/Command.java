@@ -42,6 +42,6 @@ public enum Command {
 
     /** 是否为服务端主动推送 */
     public boolean isServerPush() {
-        return this == MESSAGE_PUSH || this == SCREEN_FRAME;
+        return this == MESSAGE_PUSH || this == SCREEN_FRAME || this == FILE_DOWNLOAD_CHUNK;
     }
 }
