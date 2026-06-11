@@ -95,7 +95,7 @@ public class MainFrame extends JFrame {
     }
 
     /** 显示主界面，并刷新各面板数据 */
-    public void show() {
+    public void showMain() {
         this.setVisible(true);
         // 初始化面板数据
         this.filePanel.refreshFileList();

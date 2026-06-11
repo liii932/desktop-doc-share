@@ -33,6 +33,7 @@ public class ServerMain {
     private IShareService shareService;
     private IChatService chatService;
     private DesktopHandler desktopHandler;
+    private com.desktopdocshare.web.WebServer webServer;
     private SessionManager sessionManager;
     private PacketDispatcher dispatcher;
 
@@ -84,10 +85,18 @@ public class ServerMain {
         this.dispatcher.register(new String[]{"SCREEN_START", "SCREEN_STOP", "SCREEN_WATCH", "SCREEN_UNWATCH"},
                                  this.desktopHandler);
 
-        // 6. 创建线程池
+        // 6. 启动 Web 服务
+        try {
+            this.webServer = new com.desktopdocshare.web.WebServer(8080, this);
+            this.webServer.start();
+        } catch (Exception e) {
+            log.warn("Web server could not start: {}", e.getMessage());
+        }
+
+        // 7. 创建线程池
         this.threadPool = Executors.newCachedThreadPool();
 
-        // 7. 启动监听
+        // 8. 启动监听
         this.serverSocket = new ServerSocket(this.port);
         this.running.set(true);
         log.info("Server started on port {}, waiting for connections...", this.port);
@@ -108,6 +117,7 @@ public class ServerMain {
 
     public void stop() {
         this.running.set(false);
+        if (this.webServer != null) this.webServer.stop();
         try { if (this.serverSocket != null) this.serverSocket.close(); } catch (IOException e) { /* ignore */ }
         if (this.threadPool != null) this.threadPool.shutdownNow();
         try { if (this.dbConnection != null) this.dbConnection.close(); } catch (Exception e) { /* ignore */ }
@@ -119,8 +129,10 @@ public class ServerMain {
     public IUserService getUserService() { return this.userService; }
     public IFriendService getFriendService() { return this.friendService; }
     public IFileService getFileService() { return this.fileService; }
+    public IChatService getChatService() { return this.chatService; }
     public SessionManager getSessionManager() { return this.sessionManager; }
     public Map<Integer, ClientHandlerContext> getOnlineUsers() { return this.onlineUsers; }
+    public IShareService getShareService() { return this.shareService; }
     public PacketDispatcher getDispatcher() { return this.dispatcher; }
 
     // ==================== 内部方法 ====================

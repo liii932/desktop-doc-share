@@ -122,7 +122,7 @@ public class LoginFrame extends JFrame implements ActionListener {
             return;
         }
 
-        this.setComponentsEnabled(false);
+        this.disableInput(true);
         new SwingWorker<Response, Void>() {
             @Override
             protected Response doInBackground() throws Exception {
@@ -138,12 +138,13 @@ public class LoginFrame extends JFrame implements ActionListener {
 
             @Override
             protected void done() {
-                setComponentsEnabled(true);
+                disableInput(false);
                 try {
                     Response resp = get();
                     if (resp.isOk()) {
                         clientService.setSessionToken(resp.getToken());
-                        onLoginSuccess(resp);
+                        // 延迟到 dispatch thread 再关闭 LoginFrame
+                        SwingUtilities.invokeLater(() -> onLoginSuccess(resp));
                     } else {
                         setStatus(resp.getErrorMessage() != null ? resp.getErrorMessage() : "登录失败");
                     }
@@ -172,7 +173,7 @@ public class LoginFrame extends JFrame implements ActionListener {
             return;
         }
 
-        this.setComponentsEnabled(false);
+        this.disableInput(true);
         new SwingWorker<Response, Void>() {
             @Override
             protected Response doInBackground() throws Exception {
@@ -189,14 +190,17 @@ public class LoginFrame extends JFrame implements ActionListener {
 
             @Override
             protected void done() {
-                setComponentsEnabled(true);
+                disableInput(false);
                 try {
                     Response resp = get();
                     if (resp.isOk()) {
                         setStatus("注册成功，请登录");
                         setStatusColor(Color.GREEN.darker());
+                        // 自动填充并登录
+                        SwingUtilities.invokeLater(() -> handleLogin());
                     } else {
                         setStatus(resp.getErrorMessage() != null ? resp.getErrorMessage() : "注册失败");
+                        setStatusColor(Color.RED);
                     }
                 } catch (Exception ex) {
                     setStatus("连接失败: " + ex.getMessage());
@@ -210,15 +214,24 @@ public class LoginFrame extends JFrame implements ActionListener {
     // ==================== 辅助 ====================
 
     private void onLoginSuccess(Response resp) {
-        @SuppressWarnings("unchecked")
-        Map<String, Object> data = (Map<String, Object>) resp.getData();
+        Map<String, Object> data = resp.getData();
+        if (data == null) {
+            // 极端情况：响应无 data
+            return;
+        }
         String username = (String) data.get("username");
         String nickname = (String) data.get("nickname");
-        int userId = ((Number) data.get("user_id")).intValue();
+        Object userIdObj = data.get("user_id");
+        int userId = userIdObj instanceof Number ? ((Number) userIdObj).intValue() : 0;
 
         // 打开主界面
         this.dispose();
-        new MainFrame(this.clientService, userId, username, nickname != null ? nickname : username).show();
+        SwingUtilities.invokeLater(() -> {
+            MainFrame mf = new MainFrame(clientService, userId,
+                    username != null ? username : "",
+                    nickname != null ? nickname : username);
+            mf.showMain();
+        });
     }
 
     private void setStatus(String message) {
@@ -230,12 +243,12 @@ public class LoginFrame extends JFrame implements ActionListener {
         this.statusLabel.setForeground(color);
     }
 
-    private void setComponentsEnabled(boolean enabled) {
-        this.usernameField.setEnabled(enabled);
-        this.passwordField.setEnabled(enabled);
-        this.nicknameField.setEnabled(enabled);
-        this.loginButton.setEnabled(enabled);
-        this.registerButton.setEnabled(enabled);
+    private void disableInput(boolean disabled) {
+        this.usernameField.setEnabled(!disabled);
+        this.passwordField.setEnabled(!disabled);
+        this.nicknameField.setEnabled(!disabled);
+        this.loginButton.setEnabled(!disabled);
+        this.registerButton.setEnabled(!disabled);
     }
 
     /** 启动登录界面 */

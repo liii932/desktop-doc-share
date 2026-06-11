@@ -151,22 +151,7 @@ public class ClientService {
     /** 异步启动推送消息监听线程（登录后调用） */
     public void startPushListener(Consumer<Response> listener) {
         this.pushListener = listener;
-        Thread t = new Thread(() -> {
-            while (this.connected) {
-                try {
-                    String json = PacketCodec.decodeAsString(this.in);
-                    if (json == null) break;
-                    Response resp = JsonUtil.fromJson(json, Response.class);
-                    if (resp != null && listener != null) {
-                        listener.accept(resp);
-                    }
-                } catch (Exception e) {
-                    if (this.connected) log.warn("Push listener error: {}", e.getMessage());
-                    break;
-                }
-            }
-        }, "push-listener");
-        t.setDaemon(true);
-        t.start();
+        // 注意：push listener 和 sendRequest() 共用 InputStream
+        // sendRequest() 循环中已处理推送帧派发，这里不再启动独立线程
     }
 }
