@@ -19,3 +19,9 @@ Thumbs.db
 
 # Archives
 *.zip
+
+# Local report exports
+/报告提纲.md
+/课设报告*.md
+/课设报告*.png
+/UMLs/UML.md
