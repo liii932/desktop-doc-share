@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文档共享管理系统 - Web</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f4f6f8;color:#1f2933;min-height:100vh}
+    .header{background:#1769aa;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}
+    .header h1{font-size:18px;font-weight:600}
+    .container{max-width:1120px;margin:0 auto;padding:20px}
+    .card{background:#fff;border:1px solid #d9e2ec;border-radius:8px;padding:20px;margin-bottom:16px}
+    .login-box{max-width:420px;margin:72px auto}
+    h2{font-size:17px;margin-bottom:14px;color:#1769aa}
+    input{width:100%;padding:10px;margin:7px 0;border:1px solid #bcccdc;border-radius:5px;font-size:14px}
+    button{padding:9px 14px;background:#1769aa;color:#fff;border:0;border-radius:5px;cursor:pointer;font-size:14px}
+    button.secondary{background:#fff;color:#1769aa;border:1px solid #1769aa}
+    button.danger{background:#c62828}
+    button:hover{filter:brightness(.96)}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .row button{flex:1}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{background:#fff;color:#1f2933;border:1px solid #bcccdc}
+    .tab.active{background:#1769aa;color:#fff;border-color:#1769aa}
+    .status{font-size:13px;color:#52606d;margin-top:10px;min-height:18px}
+    .hidden{display:none!important}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px;border-bottom:1px solid #e4e7eb;text-align:left}
+    th{background:#f8fafc}
+    .upload-area{border:2px dashed #bcccdc;border-radius:8px;padding:28px;text-align:center;cursor:pointer;background:#f8fafc}
+    .upload-area:hover{border-color:#1769aa}
+    .chat-messages{height:320px;overflow-y:auto;background:#f8fafc;border:1px solid #e4e7eb;border-radius:6px;padding:10px;margin:10px 0}
+    .msg{margin:6px 0;padding:8px 10px;border-radius:8px;max-width:76%;word-break:break-word}
+    .msg.mine{background:#1769aa;color:#fff;margin-left:auto}
+    .msg.other{background:#e4e7eb}
+    .msg small{display:block;opacity:.75;margin-bottom:3px}
+  </style>
+</head>
+<body>
+  <div class="header hidden" id="header">
+    <h1>文档共享管理系统</h1>
+    <span id="userDisplay"></span>
+  </div>
+
+  <main class="container">
+    <section class="card login-box" id="loginBox">
+      <h2>登录 / 注册</h2>
+      <input type="text" id="loginUser" placeholder="用户名" autocomplete="username">
+      <input type="password" id="loginPass" placeholder="密码，至少 6 位" autocomplete="current-password">
+      <input type="text" id="loginNick" placeholder="昵称，注册时可填">
+      <div class="row">
+        <button id="loginBtn" type="button">登录</button>
+        <button id="registerBtn" class="secondary" type="button">注册</button>
+      </div>
+      <div class="status" id="loginStatus"></div>
+    </section>
+
+    <section id="mainUI" class="hidden">
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="files" type="button">文件管理</button>
+          <button class="tab" data-tab="upload" type="button">上传</button>
+          <button class="tab" data-tab="chat" type="button">聊天</button>
+          <button class="secondary" id="logoutBtn" type="button">退出登录</button>
+        </div>
+      </div>
+
+      <div class="card" id="tab-files">
+        <h2>文件列表</h2>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>文件名</th><th>大小</th><th>类型</th><th>归属</th><th>操作</th></tr>
+          </thead>
+          <tbody id="fileTableBody"></tbody>
+        </table>
+        <div class="status" id="fileStatus"></div>
+      </div>
+
+      <div class="card hidden" id="tab-upload">
+        <h2>上传文件</h2>
+        <div class="upload-area" id="uploadArea">点击选择文件</div>
+        <input type="file" id="fileInput" class="hidden">
+        <div class="status" id="uploadStatus"></div>
+      </div>
+
+      <div class="card hidden" id="tab-chat">
+        <h2>聊天</h2>
+        <div class="row">
+          <input type="number" id="chatPeerId" placeholder="对方用户 ID">
+          <button id="loadChatBtn" type="button">加载历史</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="row">
+          <input type="text" id="chatInput" placeholder="输入消息">
+          <button id="sendChatBtn" type="button">发送</button>
+        </div>
+        <div class="status" id="chatStatus"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API = "";
+    let token = "";
+    let userId = 0;
+    let username = "";
+
+    function $(id) {
+      return document.getElementById(id);
+    }
+
+    function setStatus(id, text) {
+      $(id).textContent = text || "";
+    }
+
+    async function request(method, url, body) {
+      const options = { method, headers: { "Content-Type": "application/json" } };
+      if (token) options.headers.Authorization = "Bearer " + token;
+      if (body) options.body = JSON.stringify(body);
+      const response = await fetch(API + url, options);
+      const text = await response.text();
+      const data = text ? JSON.parse(text) : {};
+      if (!response.ok) {
+        throw new Error(data.error || ("HTTP " + response.status));
+      }
+      return data;
+    }
+
+    async function doRegister() {
+      const u = $("loginUser").value.trim();
+      const p = $("loginPass").value;
+      const n = $("loginNick").value.trim() || u;
+      if (!u || p.length < 6) {
+        setStatus("loginStatus", "请输入用户名，密码至少 6 位");
+        return;
+      }
+      try {
+        setStatus("loginStatus", "注册中...");
+        await request("POST", "/api/auth/register", { username: u, password: p, nickname: n });
+        setStatus("loginStatus", "注册成功，请登录");
+      } catch (e) {
+        setStatus("loginStatus", e.message);
+      }
+    }
+
+    async function doLogin() {
+      const u = $("loginUser").value.trim();
+      const p = $("loginPass").value;
+      if (!u || !p) {
+        setStatus("loginStatus", "请输入用户名和密码");
+        return;
+      }
+      try {
+        setStatus("loginStatus", "登录中...");
+        const data = await request("POST", "/api/auth/login", { username: u, password: p });
+        token = data.token;
+        userId = data.user_id;
+        username = data.username;
+        $("loginBox").classList.add("hidden");
+        $("header").classList.remove("hidden");
+        $("mainUI").classList.remove("hidden");
+        $("userDisplay").textContent = username + " (ID: " + userId + ")";
+        setStatus("loginStatus", "");
+        await loadFiles();
+      } catch (e) {
+        setStatus("loginStatus", e.message);
+      }
+    }
+
+    function doLogout() {
+      token = "";
+      userId = 0;
+      username = "";
+      $("loginBox").classList.remove("hidden");
+      $("header").classList.add("hidden");
+      $("mainUI").classList.add("hidden");
+      $("fileTableBody").innerHTML = "";
+    }
+
+    async function loadFiles() {
+      try {
+        const data = await request("GET", "/api/files/list");
+        const rows = (data.files || []).map(f => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = "<td></td><td></td><td></td><td></td><td></td><td></td>";
+          tr.children[0].textContent = f.id;
+          tr.children[1].textContent = f.filename;
+          tr.children[2].textContent = f.size_display || f.file_size;
+          tr.children[3].textContent = f.file_type || "";
+          tr.children[4].textContent = Number(f.owner_id) === userId ? "我的" : "他人分享";
+
+          const downloadBtn = document.createElement("button");
+          downloadBtn.type = "button";
+          downloadBtn.textContent = "下载";
+          downloadBtn.addEventListener("click", () => downloadFile(f.id, f.filename));
+          tr.children[5].appendChild(downloadBtn);
+
+          if (Number(f.owner_id) === userId) {
+            const shareBtn = document.createElement("button");
+            shareBtn.type = "button";
+            shareBtn.textContent = "分享";
+            shareBtn.style.marginLeft = "6px";
+            shareBtn.addEventListener("click", () => shareFile(f.id));
+            tr.children[5].appendChild(shareBtn);
+          }
+          return tr;
+        });
+        $("fileTableBody").replaceChildren(...rows);
+        setStatus("fileStatus", rows.length + " 个文件");
+      } catch (e) {
+        setStatus("fileStatus", "文件列表加载失败: " + e.message);
+      }
+    }
+
+    async function uploadFile() {
+      const file = $("fileInput").files[0];
+      if (!file) return;
+      try {
+        setStatus("uploadStatus", "上传中...");
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        const b64 = String(dataUrl).split(",")[1];
+        const ext = file.name.includes(".") ? file.name.split(".").pop() : "";
+        const data = await request("POST", "/api/files/upload", {
+          filename: file.name,
+          file_size: file.size,
+          file_type: ext,
+          file_data: b64
+        });
+        setStatus("uploadStatus", "上传成功，文件 ID: " + data.file_id);
+        await loadFiles();
+      } catch (e) {
+        setStatus("uploadStatus", "上传失败: " + e.message);
+      }
+    }
+
+    function downloadFile(id, name) {
+      const a = document.createElement("a");
+      a.href = API + "/api/files/download?id=" + encodeURIComponent(id);
+      a.download = name || "download";
+      a.click();
+    }
+
+    async function shareFile(fileId) {
+      const input = prompt("请输入接收方用户 ID：");
+      if (!input) return;
+      const toUid = Number(input);
+      if (!toUid) {
+        setStatus("fileStatus", "用户 ID 无效");
+        return;
+      }
+      try {
+        await request("POST", "/api/files/share", {
+          file_id: fileId,
+          to_uid: toUid,
+          permission: 2
+        });
+        setStatus("fileStatus", "已分享给用户 " + toUid + "，对方刷新后可见");
+      } catch (e) {
+        setStatus("fileStatus", "分享失败: " + e.message);
+      }
+    }
+
+    async function loadChatHistory() {
+      const peer = Number($("chatPeerId").value);
+      if (!peer) {
+        setStatus("chatStatus", "请输入对方用户 ID");
+        return;
+      }
+      try {
+        const data = await request("GET", "/api/chat/history?uid1=" + userId + "&uid2=" + peer + "&limit=50");
+        renderMessages(data.messages || []);
+        setStatus("chatStatus", "已加载 " + (data.messages || []).length + " 条消息");
+      } catch (e) {
+        setStatus("chatStatus", "加载失败: " + e.message);
+      }
+    }
+
+    async function sendChat() {
+      const peer = Number($("chatPeerId").value);
+      const content = $("chatInput").value.trim();
+      if (!peer || !content) return;
+      try {
+        await request("POST", "/api/chat/send", { from_uid: userId, to_uid: peer, content });
+        $("chatInput").value = "";
+        await loadChatHistory();
+      } catch (e) {
+        setStatus("chatStatus", "发送失败: " + e.message);
+      }
+    }
+
+    function renderMessages(messages) {
+      const nodes = messages.map(m => {
+        const div = document.createElement("div");
+        div.className = "msg " + (Number(m.from_uid) === userId ? "mine" : "other");
+        const sender = document.createElement("small");
+        sender.textContent = Number(m.from_uid) === userId ? "我" : "用户 " + m.from_uid;
+        const content = document.createElement("span");
+        content.textContent = m.content || "";
+        div.append(sender, content);
+        return div;
+      });
+      $("chatMessages").replaceChildren(...nodes);
+      $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
+    }
+
+    function switchTab(tab) {
+      ["files", "upload", "chat"].forEach(name => {
+        $("tab-" + name).classList.toggle("hidden", name !== tab);
+      });
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      $("loginBtn").addEventListener("click", doLogin);
+      $("registerBtn").addEventListener("click", doRegister);
+      $("logoutBtn").addEventListener("click", doLogout);
+      $("uploadArea").addEventListener("click", () => $("fileInput").click());
+      $("fileInput").addEventListener("change", uploadFile);
+      $("loadChatBtn").addEventListener("click", loadChatHistory);
+      $("sendChatBtn").addEventListener("click", sendChat);
+      $("chatInput").addEventListener("keydown", e => {
+        if (e.key === "Enter") sendChat();
+      });
+      document.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+    });
+  </script>
+</body>
+</html>

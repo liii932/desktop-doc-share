@@ -32,7 +32,7 @@ public class WebServer {
 
         this.authHandler = new WebAuthHandler(serverMain.getUserService(), serverMain.getSessionManager());
         this.fileHandler = new WebFileHandler(serverMain.getFileService(), serverMain.getUserService(),
-                serverMain.getSessionManager());
+                serverMain.getShareService(), serverMain.getSessionManager());
         this.chatHandler = new WebChatHandler(serverMain);
 
         // 路由注册

@@ -5,6 +5,7 @@ import com.desktopdocshare.common.util.FileUtil;
 import com.desktopdocshare.common.util.SecurityUtil;
 import com.desktopdocshare.server.core.ISessionManager;
 import com.desktopdocshare.server.service.IFileService;
+import com.desktopdocshare.server.service.IShareService;
 import com.desktopdocshare.server.service.IUserService;
 import com.google.gson.Gson;
 import com.sun.net.httpserver.HttpExchange;
@@ -27,12 +28,15 @@ import java.util.stream.Collectors;
 public class WebFileHandler {
     private final IFileService fileService;
     private final IUserService userService;
+    private final IShareService shareService;
     private final ISessionManager sessionManager;
     private final Gson gson = new Gson();
 
-    public WebFileHandler(IFileService fileService, IUserService userService, ISessionManager sessionManager) {
+    public WebFileHandler(IFileService fileService, IUserService userService, IShareService shareService,
+                          ISessionManager sessionManager) {
         this.fileService = fileService;
         this.userService = userService;
+        this.shareService = shareService;
         this.sessionManager = sessionManager;
     }
 
@@ -45,6 +49,8 @@ public class WebFileHandler {
             handleUpload(exchange);
         } else if (path.startsWith("/api/files/download") && "GET".equals(method)) {
             handleDownload(exchange);
+        } else if (path.equals("/api/files/share") && "POST".equals(method)) {
+            handleShare(exchange);
         } else if (path.equals("/api/files/delete") && "DELETE".equals(method)) {
             handleDelete(exchange);
         } else {
@@ -112,6 +118,36 @@ public class WebFileHandler {
         resp.put("file_id", info.getId());
         resp.put("filename", filename);
         resp.put("file_size", fileData.length);
+        WebServer.sendJson(exchange, 200, gson.toJson(resp));
+    }
+
+    // ==================== 分享 ====================
+
+    private void handleShare(HttpExchange exchange) throws Exception {
+        Integer userId = extractUserId(exchange);
+        if (userId == null) { WebServer.sendJson(exchange, 401, "{\"error\":\"未登录\"}"); return; }
+
+        String body;
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(exchange.getRequestBody(), StandardCharsets.UTF_8))) {
+            body = r.lines().collect(Collectors.joining());
+        }
+        Map<String, Object> data = gson.fromJson(body, Map.class);
+        int fileId = ((Number) data.get("file_id")).intValue();
+        int toUid = ((Number) data.get("to_uid")).intValue();
+        int permission = ((Number) data.getOrDefault("permission", 2)).intValue();
+
+        FileInfo info = this.fileService.prepareDownload(userId, fileId);
+        if (info.getOwnerId() != userId) {
+            WebServer.sendJson(exchange, 403, "{\"error\":\"只能分享自己上传的文件\"}");
+            return;
+        }
+
+        var record = this.shareService.share(fileId, userId, toUid, permission);
+        Map<String, Object> resp = new HashMap<>();
+        resp.put("share_id", record.getId());
+        resp.put("file_id", fileId);
+        resp.put("to_uid", toUid);
+        resp.put("permission", permission);
         WebServer.sendJson(exchange, 200, gson.toJson(resp));
     }
 
